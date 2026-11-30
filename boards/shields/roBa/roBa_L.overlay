@@ -12,5 +12,5 @@
 };
 
 &left_encoder {
-    status = "okay";
+    status = "disabled"; // 2026-11-30: encoder part broken (no detent, A/B contacts open). Push switch still works as a matrix key (Ctrl+0).
 };
