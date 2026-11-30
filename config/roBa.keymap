@@ -10,6 +10,14 @@
     quick-tap-ms = <0>;
 };
 
+// 2026-11-30: layer-tap thumbs (Space=mouse, Tab=scroll, ...) were tap-preferred, so
+// Space hold + click within 200 ms typed " j". Balanced = pressing and releasing another
+// key while the thumb is held means "hold" right away. Prior-idle keeps fast typing safe.
+&lt {
+    flavor = "balanced";
+    require-prior-idle-ms = <150>;
+};
+
 // Caps Word uses right Shift, same as the other shifted keys (Chrome Remote Desktop)
 &caps_word {
     mods = <(MOD_RSFT)>;
