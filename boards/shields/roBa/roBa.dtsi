@@ -109,7 +109,7 @@
     sensors: sensors {
         compatible = "zmk,keymap-sensors";
         sensors = <&left_encoder &right_encoder>;
-        triggers-per-rotation = <10>;
+        triggers-per-rotation = <6>; // measured 2026-10-13: one click = 2 counted edges (60 deg at steps=12). 6 = 1 trigger per click; 10 fired 1-5 per click with ~20% reversed
     };
 
     trackball_listener: trackball_listener {
