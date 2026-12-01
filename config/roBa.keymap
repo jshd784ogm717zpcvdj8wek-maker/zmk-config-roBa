@@ -118,6 +118,9 @@
         // 200 ms means Space was a tap (so "space then a" typing stays safe).
         // 2026-12-01 later: the digit row (0-9) is added too. With click keys only, Space +
         // a fast digit typed " q" instead of "1".
+        // 2026-12-01 later still: every other mouse-layer key (arrows, Home/End, volume,
+        // tab switch) also needed a pause, so the position list is dropped: plain
+        // hold-preferred, any key pressed while Space is down uses the mouse layer.
         lt_mouse: lt_mouse {
             compatible = "zmk,behavior-hold-tap";
             label = "LT_MOUSE";
@@ -127,7 +130,6 @@
             flavor = "hold-preferred";
             tapping-term-ms = <200>;
             quick-tap-ms = <0>;
-            hold-trigger-key-positions = <0 1 2 3 4 5 6 7 8 9 18 20 21>;
         };
     };
 
