@@ -205,6 +205,15 @@
             #sensor-binding-cells = <0>;
             bindings = <&sheet_next>, <&sheet_prev>;
         };
+
+        // 2026-12-07: base layer wheel = mouse scroll. tap-ms 30 so each click moves for a
+        // tick or two (default 5 ms tap may move nothing).
+        scroll_enc: scroll_encoder {
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&msc SCRL_UP>, <&msc SCRL_DOWN>;
+            tap-ms = <30>;
+        };
     };
 
     keymap {
@@ -219,8 +228,8 @@
 &kp LCTRL           &mt RGUI LGUI       &kp LALT            &lt 5 TAB           &lt_mouse 4 SPACE   &lt 3 ESC           &lt 2 KP_ENTER      &lt 6 BSPC                                                                      &mt RSHFT LS(SEMI)
             >;
 
-            // 2026-12-02: rotate = volume (was zoom; zoom moved to Esc hold), push = mute
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
+            // 2026-12-07: rotate = mouse wheel scroll (volume moved to BS hold), push = mute
+            sensor-bindings = <&scroll_enc>;
         };
 
         FUNCTION {
@@ -292,6 +301,9 @@
 &kp LC(Z)           &kp LC(X)           &trans              &trans              &trans              &trans              &bootloader         &trans              &trans              &trans              &trans              &bt BT_CLR
 &trans              &trans              &kp RALT            &trans              &kp SPACE           &trans              &trans              &trans                                                                          &bt BT_CLR_ALL
             >;
+
+            // 2026-12-07: volume moved here from the base layer (base = scroll now)
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
         };
     };
 };
