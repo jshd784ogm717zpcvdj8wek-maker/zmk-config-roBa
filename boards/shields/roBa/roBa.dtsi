@@ -96,8 +96,8 @@
 
     left_encoder: encoder_left {
         compatible = "alps,ec11";
-        a-gpios = <&xiao_d 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
-        b-gpios = <&xiao_d 0 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        a-gpios = <&xiao_d 0 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>; // 2026-12-07 new vertical encoder: a/b swapped so wheel up = increase (was 5)
+        b-gpios = <&xiao_d 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>; // was 0
         steps = <12>;
         status = "disabled";
     };
@@ -109,7 +109,7 @@
     sensors: sensors {
         compatible = "zmk,keymap-sensors";
         sensors = <&left_encoder &right_encoder>;
-        triggers-per-rotation = <6>; // measured 2026-10-13: one click = 2 counted edges (60 deg at steps=12). 6 = 1 trigger per click; 10 fired 1-5 per click with ~20% reversed
+        triggers-per-rotation = <3>; // 2026-12-07 new vertical encoder: at 6 one click fired 2 (measured 10 clicks = 19-21). 3 = 1 per click. Old: measured 2026-10-13: one click = 2 counted edges (60 deg at steps=12). 6 = 1 trigger per click; 10 fired 1-5 per click with ~20% reversed
     };
 
     trackball_listener: trackball_listener {
