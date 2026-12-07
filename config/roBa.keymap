@@ -181,10 +181,23 @@
             bindings = <&kt LALT>, <&kp TAB>, <&kt LALT>;
         };
 
+        // 2026-12-07: wheel up back to Shift+Tab only while Alt is already down (switcher open);
+        // with no Alt yet it starts the switcher like the forward direction, so either
+        // direction opens it (before, wheel-down first sent a bare Shift+Tab inside the app).
+        // keep-mods keeps Alt down while Shift+Tab is sent.
+        swap_back_mm: swap_back_or_start {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&swap>, <&swap_back>;
+            mods = <(MOD_LALT)>;
+            keep-mods = <(MOD_LALT)>;
+        };
+
+        // 2026-12-07 vertical wheel: down = forward (next window), up = back.
         swap_enc: swap_encoder {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
-            bindings = <&swap>, <&swap_back>;
+            bindings = <&swap_back_mm>, <&swap>;
         };
 
         sheet_enc: sheet_encoder {
