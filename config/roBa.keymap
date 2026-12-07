@@ -207,11 +207,11 @@
         };
 
         // 2026-12-07: wheel scroll (Space hold layer). &msc moves at "value per second" and ticks every 16 ms;
-        // SCRL_UP (10/s) moved nothing in a short tap. 330/s x 16 ms = 5.3 -> 5 notches in the one tick a 25 ms tap gets (fast, unlike the ball).
+        // SCRL_UP (10/s) moved nothing in a short tap. 660/s x 16 ms = 10.6 -> 10 notches in the one tick a 25 ms tap gets (fast, unlike the ball).
         scroll_enc: scroll_encoder {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
-            bindings = <&msc MOVE_Y(330)>, <&msc MOVE_Y(-330)>;
+            bindings = <&msc MOVE_Y(660)>, <&msc MOVE_Y(-660)>;
             tap-ms = <25>;
         };
     };
