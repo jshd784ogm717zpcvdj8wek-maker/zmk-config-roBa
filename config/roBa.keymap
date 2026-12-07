@@ -206,12 +206,12 @@
             bindings = <&sheet_next>, <&sheet_prev>;
         };
 
-        // 2026-12-07: base layer wheel = mouse scroll. &msc moves at "value per second" and ticks every 16 ms;
-        // SCRL_UP (10/s) moved nothing in a short tap. 100/s x 16 ms = 1.6 -> 1 notch in the one tick a 25 ms tap gets.
+        // 2026-12-07: wheel scroll (Space hold layer). &msc moves at "value per second" and ticks every 16 ms;
+        // SCRL_UP (10/s) moved nothing in a short tap. 330/s x 16 ms = 5.3 -> 5 notches in the one tick a 25 ms tap gets (fast, unlike the ball).
         scroll_enc: scroll_encoder {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
-            bindings = <&msc MOVE_Y(100)>, <&msc MOVE_Y(-100)>;
+            bindings = <&msc MOVE_Y(330)>, <&msc MOVE_Y(-330)>;
             tap-ms = <25>;
         };
     };
@@ -228,8 +228,8 @@
 &kp LCTRL           &mt RGUI LGUI       &kp LALT            &lt 5 TAB           &lt_mouse 4 SPACE   &lt 3 ESC           &lt 2 KP_ENTER      &lt 6 BSPC                                                                      &mt RSHFT LS(SEMI)
             >;
 
-            // 2026-12-07: rotate = mouse wheel scroll, push = middle click (volume + mute moved to BS hold)
-            sensor-bindings = <&scroll_enc>;
+            // 2026-12-07: rotate = text cursor left/right (up = left, down = right; with Ctrl = by word, with Shift = select), push = middle click
+            sensor-bindings = <&inc_dec_kp LEFT RIGHT>;
         };
 
         FUNCTION {
@@ -277,9 +277,9 @@
 &trans              &trans              &trans              &trans              &trans              &trans              &kp DEL             &kp BSPC                                                                        &trans
             >;
 
-            // 2026-12-02 Space hold: rotate = Google Sheets next/previous sheet (Alt+Down/Up,
-            // Google's PC shortcut), push = list of sheets (Alt+Shift+K)
-            sensor-bindings = <&sheet_enc>;
+            // 2026-12-02 Space hold: push = list of sheets (Alt+Shift+K). 2026-12-07: rotate = fast scroll (5 notches/click;
+            // was Sheets next/previous sheet)
+            sensor-bindings = <&scroll_enc>;
         };
 
         SCROLL {
