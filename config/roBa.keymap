@@ -223,12 +223,12 @@
             display-name = "def";
             bindings = <
 &kp Q               &kp W               &kp E               &kp R               &kp T                                                       &kp Y               &kp U               &kp I               &kp O               &kp P
-&kp A               &kp S               &kp D               &kp F               &kp G               &kp C_MUTE          &kp RC(C)           &kp H               &kp J               &kp K               &kp L               &kp MINUS
+&kp A               &kp S               &kp D               &kp F               &kp G               &mkp MCLK           &kp RC(C)           &kp H               &kp J               &kp K               &kp L               &kp MINUS
 &kp Z               &kp X               &kp C               &kp V               &kp B               &kp LS(LG(S))       &mt RG(V) RC(V)     &kp N               &kp M               &kp COMMA           &kp DOT             &mt LS(FSLH) FSLH
 &kp LCTRL           &mt RGUI LGUI       &kp LALT            &lt 5 TAB           &lt_mouse 4 SPACE   &lt 3 ESC           &lt 2 KP_ENTER      &lt 6 BSPC                                                                      &mt RSHFT LS(SEMI)
             >;
 
-            // 2026-12-07: rotate = mouse wheel scroll (volume moved to BS hold), push = mute
+            // 2026-12-07: rotate = mouse wheel scroll, push = middle click (volume + mute moved to BS hold)
             sensor-bindings = <&scroll_enc>;
         };
 
@@ -297,7 +297,7 @@
             display-name = "snipe";
             bindings = <
 &trans              &kp LC(W)           &kp LC(LA(E))       &kp LC(R)           &kp LC(T)                                                   &kp LA(N1)          &kp LA(N2)          &kp LA(N0)          &trans              &kp LC(P)
-&kp LC(A)           &trans              &trans              &kp LC(F)           &kp LC(LA(G))       &trans              &trans              &trans              &trans              &trans              &trans              &trans
+&kp LC(A)           &trans              &trans              &kp LC(F)           &kp LC(LA(G))       &kp C_MUTE          &trans              &trans              &trans              &trans              &trans              &trans
 &kp LC(Z)           &kp LC(X)           &trans              &trans              &trans              &trans              &bootloader         &trans              &trans              &trans              &trans              &bt BT_CLR
 &trans              &trans              &kp RALT            &trans              &kp SPACE           &trans              &trans              &trans                                                                          &bt BT_CLR_ALL
             >;
