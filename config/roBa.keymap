@@ -246,10 +246,13 @@
             display-name = "sym";
             bindings = <
 &kp RS(N1)          &kp RS(N2)          &kp RS(N3)          &kp RS(N4)          &kp RS(N5)                                                  &kp RS(N6)          &kp RS(N7)          &kp RS(N8)          &mt LBKT RS(N9)     &mt RBKT RS(N0)
-&bt BT_CLR          &bt BT_SEL 0        &bt BT_SEL 1        &bt BT_SEL 2        &bt BT_SEL 3        &trans              &trans              &kp RS(MINUS)       &kp EQUAL           &none               &kp RS(SQT)         &kp SQT
+&bt BT_CLR          &bt BT_SEL 0        &bt BT_SEL 1        &bt BT_SEL 2        &bt BT_SEL 3        &kp LC(LS(A))       &trans              &kp RS(MINUS)       &kp EQUAL           &none               &kp RS(SQT)         &kp SQT
 &trans              &trans              &trans              &trans              &trans              &trans              &trans              &kp MINUS           &kp KP_PLUS         &trans              &trans              &kp BSLH
 &trans              &trans              &trans              &trans              &trans              &trans              &trans              &trans                                                                          &trans
             >;
+
+            // 2026-12-07: Enter hold + wheel = Chrome tabs (down = next/right, up = previous/left), push = tab search (Ctrl+Shift+A)
+            sensor-bindings = <&inc_dec_kp LC(PG_UP) LC(PG_DN)>;
         };
 
         ARROW {
