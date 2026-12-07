@@ -206,13 +206,13 @@
             bindings = <&sheet_next>, <&sheet_prev>;
         };
 
-        // 2026-12-07: base layer wheel = mouse scroll. tap-ms 30 so each click moves for a
-        // tick or two (default 5 ms tap may move nothing).
+        // 2026-12-07: base layer wheel = mouse scroll. &msc moves at "value per second" and ticks every 16 ms;
+        // SCRL_UP (10/s) moved nothing in a short tap. 100/s x 16 ms = 1.6 -> 1 notch in the one tick a 25 ms tap gets.
         scroll_enc: scroll_encoder {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
-            bindings = <&msc SCRL_UP>, <&msc SCRL_DOWN>;
-            tap-ms = <30>;
+            bindings = <&msc MOVE_Y(100)>, <&msc MOVE_Y(-100)>;
+            tap-ms = <25>;
         };
     };
 
